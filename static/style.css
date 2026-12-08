@@ -144,6 +144,33 @@ button:focus-visible {
     border-bottom: 1px solid var(--border);
 }
 
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 48px;
+    align-items: center;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.hero-portrait {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+.hero-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 45% 58%;
+    display: block;
+}
+
 .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -871,6 +898,15 @@ button:focus-visible {
 
     .hero {
         padding: 64px 0 56px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .hero-portrait {
+        max-width: 220px;
     }
 
     .section {
