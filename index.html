@@ -1,179 +1,269 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- 浏览器标签上显示的网站标题 -->
-    <title>Mavericreate: welcome!</title>
-    <!-- 网站介绍 -->
-    <meta name="description" content="Mavericreate是唐浩天的个人网站">
-    <!-- 网站关键字 -->
-    <meta name="keywords" content="Mavericreate,个人主页">
-    <!-- 浏览器标签上显示的图标 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remus (Haotian) Tang</title>
+    <meta name="description" content="Remus (Haotian) Tang — Research at the boundary of nonlinear dynamics and neural computation, and fine-art photography.">
     <link rel="icon" type="image/png" href="./static/images/warhammer.png">
-    <!-- 样式文件 -->
-    <link rel="stylesheet" href="https://cdn.staticfile.org/twitter-bootstrap/4.4.1/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="./static/style.css?v=1.2.0">
-    <link rel="stylesheet" href="./static/APlayer-1.10.1/dist/APlayer.min.css">
-
-    <!-- 自定义设置 -->
-    <style>
-        body {
-            /*背景图片URL 可使用随机图片API */
-            background-image: url("./static/images/bg.jpg");
-        }
-
-        .photo-bg {
-            /* 卡片左侧图片 */
-            background-image: url("./static/images/fbg.jpg");
-        }
-
-        .kz-video {
-            /* 背景视频，none: 不显示 unset 显示 */
-            display: none; 
-        }
-
-
-    </style>
-    <script>
-        // 音乐设置
-        let meting_music_api = "https://www.kezez.com/api/meting-api/";// meting api
-        let music_server = "netease"; // 音乐服务：网易云 netease 参见 meting api支持的服务
-        let music_type = "playlist"; // 歌曲类型：歌单playlist 单首歌曲 song  专辑 album
-        let music_id = "2897146797"; // 歌单ID或歌曲ID或者专辑ID 20173709 29732992
-        let music_order = "random"; // 音频循环顺序, 顺序播放： 'list', 随机播放：'random'
-        let music_mini = false; // mini模式 吸底模式开启后此选项实效 true / false
-        let music_fixed = false; // 吸底模式
-        let music_volume = 0.7; // 默认音量
-        let music_autoplay = false; // 自动播放
-        let music_loop = "all"; // 音频循环播放, 可选值: 'all', 'one', 'none' ，分别为全部循环，单曲循环，不循环
-
-    </script>
-    <!-- end 自定义设置 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./static/style.css">
+    <script src="./static/main.js" defer></script>
 </head>
 
 <body>
-    <div class="kz-video">
-        <video src="./static/video/lty.mp4" autoplay="autoplay" loop muted playsinline="" webkit-playsinline=""></video>
-    </div>
-    <div id="main" class="container">
-        <div class="row my-card justify-content-center">
-            <div class="col-lg-4 photo-bg"></div>
-            <div class="col-lg-8 card">
-                <!-- 大标题 -->
-                <h1>Mavericreate： 旅行是人生的缩影</h1>
-                <!-- 语言切换按钮 -->
-                <!-- 标题下的一段话 -->
-                <p id="intro-1"> 大家好，这里是唐浩天的个人介绍网站！ </p>
-                <p id="intro-2">我来自四川成都，目前是电子科技大学格拉斯哥学院微电子专业的大四学生，目前专注于类脑芯片方面的研究。在我的博客网站会更新一些关于人工智能，程序设计，以及集成电路设计（尤其是版图设计）相关的随笔</p>    
-                <p id="intro-3">我的爱好是摄影，足球，摇滚乐（尤其是midwest emo）。现在担任电子科技大学拾光摄影社社长，时不时会在学校里开讲座（或者出去拍照！）可以前往下面的页面查看我的照片展览</p>
-                <!-- <p id="intro-4"></p> -->
-                <div class="container-fluid">
-                    <div class="row">
-                        <!-- 导航按钮组 -->
-                        <button data-href="https://www.mavericreate.top/Blogs" data-title="Blog" data-window="current"
-                            class="kz-nav-btn btn btn-primary col-lg-4">Blog</button>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" data-i18n="brand">Remus Tang</a>
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#research" data-i18n="nav_research">Research</a>
+                <a href="#photography" data-i18n="nav_photography">Photography</a>
+                <a href="https://www.mavericreate.top/Blogs" target="_blank" rel="noopener">
+                    <span data-i18n="nav_blog">Blog</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">中文</button>
+            </nav>
+        </div>
+    </header>
 
-                        <button data-href="https://www.mavericreate.top/Gallery" data-title="Gallery" data-window="current"
-                            class="kz-nav-btn btn btn-secondary col-lg-4">Gallery</button>
+    <main id="top">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="eyebrow">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span data-i18n="hero_eyebrow">RESEARCH &amp; PHOTOGRAPHY</span>
+                </div>
+                <h1 class="hero-title" data-i18n="hero_title">Remus (Haotian) Tang</h1>
+                <div class="hero-prose">
+                    <p data-i18n="hero_p1">
+                        I work at the boundary where physical dynamics meet perception—studying how nonlinear circuits and biological brains live with, and perhaps compute through, structured noise, while using the camera to probe what sits just outside ordinary vision.
+                    </p>
+                    <p data-i18n-html="hero_p2">
+                        Technical notes, builds, and essays live on my <a href="https://www.mavericreate.top/Blogs" target="_blank" rel="noopener" class="inline-link">Blog ↗</a>. Below are my recent paper and three photographic series.
+                    </p>
+                </div>
+                <ul class="link-row" aria-label="Profile links">
+                    <li><a href="https://scholar.google.com/citations?hl=en&user=T8sjvC8AAAAJ" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://www.mavericreate.top/Blogs" target="_blank" rel="noopener"><span data-i18n="link_blog">Blog</span> <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://github.com/MaverickTang" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://www.instagram.com/tangremus/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="https://orcid.org/0009-0000-2357-630X" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a></li>
+                    <li><a href="mailto:thtmaverick@gmail.com"><span data-i18n="link_email">Email</span></a></li>
+                </ul>
+            </div>
+        </section>
 
-                        <button data-href="https://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=thtmaverick@gmail.com"
-                            data-title="Send a Mail" data-window="current"
-                            class="kz-nav-btn btn btn-success col-lg-4">Send a Mail</button>
+        <!-- Section 01: Research -->
+        <section id="research" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label" data-i18n="research_label">01 / RESEARCH</span>
+                </div>
 
-                        <!-- end 导航按钮组 -->
+                <!-- Featured Paper + Live Oscillator -->
+                <article class="research-layout">
+                    <div class="research-content">
+                        <p class="mono-meta" data-i18n="paper_meta">FIRST-AUTHOR PAPER · CHAOS, SOLITONS &amp; FRACTALS · DEC 2026</p>
+                        <h2 class="paper-title">
+                            <a href="https://doi.org/10.1016/j.chaos.2026.119347" target="_blank" rel="noopener">
+                                <span>Constructive and destructive effects of colored noise forcing in individual and coupled single-transistor chaotic oscillators</span>
+                                <span class="title-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        </h2>
+                        <p class="paper-authors">
+                            <strong>Haotian Tang</strong>, Mattia Frasca, Zhongliang Zhao, Davide Valenti, Pedro A. Valdes-Sosa, Bernardo Spagnolo, and Ludovico Minati
+                        </p>
+
+                        <div class="paper-summary">
+                            <p data-i18n="paper_summary_1">
+                                Conventional engineering treats noise as a nuisance to filter out, yet biological brains operate amid ubiquitous 1/f-like fluctuations. Using simulation and physical hardware to expose blind spots in each other, I decoupled numerical solver steps from noise sampling rates to preserve true spectral slopes, and built an active zero-loading tracking-and-injection stage so physical single-transistor oscillators kept their chaos under external perturbation.
+                            </p>
+
+                            <blockquote class="finding-callout">
+                                <p data-i18n-html="paper_callout">
+                                    <strong>“Noise color sets dynamical susceptibility, while correlation sets direction.”</strong> Common noise synchronized two structurally uncoupled oscillators without suppressing chaos, whereas independent noise broke fragile locking. Crucially, physical circuits proved far more sensitive to high-frequency (blue/violet) noise and less sensitive to sparse impulses than reduced equations predicted—revealing how real transistor nonlinearities reshape noise in hardware.
+                                </p>
+                            </blockquote>
+                        </div>
+
+                        <div class="paper-links">
+                            <a href="https://doi.org/10.1016/j.chaos.2026.119347" target="_blank" rel="noopener">DOI: 10.1016/j.chaos.2026.119347 <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+
+                    <aside class="oscillator-card" aria-label="Interactive chaotic oscillator simulation">
+                        <div class="osc-header">
+                            <span class="osc-eyebrow">
+                                <span class="osc-live-dot" aria-hidden="true"></span>
+                                <span data-i18n="osc_eyebrow">LIVE ODE · EQ. (4)</span>
+                            </span>
+                            <div class="osc-legend">
+                                <span class="legend-item"><span class="legend-dot legend-osc1" aria-hidden="true"></span>Osc 1</span>
+                                <span class="legend-item"><span class="legend-dot legend-osc2" aria-hidden="true"></span>Osc 2</span>
+                            </div>
+                        </div>
+
+                        <div class="osc-stage">
+                            <canvas id="oscillator-canvas" aria-label="Live single-transistor chaotic oscillator phase portrait"></canvas>
+                            <span class="osc-axis osc-axis-y" aria-hidden="true">iL1 (mA)</span>
+                            <span class="osc-axis osc-axis-x" aria-hidden="true">uC1 (V)</span>
+                        </div>
+
+                        <div class="osc-controls">
+                            <div class="osc-modes" role="group" aria-label="Oscillator noise regime">
+                                <button type="button" class="osc-btn is-active" data-mode="common" data-i18n="osc_mode_common">Common Noise</button>
+                                <button type="button" class="osc-btn" data-mode="independent" data-i18n="osc_mode_independent">Independent Noise</button>
+                                <button type="button" class="osc-btn" data-mode="noiseless" data-i18n="osc_mode_noiseless">Noiseless</button>
+                            </div>
+                            <p id="osc-caption" class="osc-caption" data-i18n="osc_cap_common">
+                                Uncoupled nodes (Rc → ∞) driven by identical 1/f noise synchronize inside chaos.
+                            </p>
+                        </div>
+                    </aside>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 02: Photography -->
+        <section id="photography" class="section">
+            <div class="container">
+                <div class="section-header section-header-split">
+                    <span class="section-label" data-i18n="photo_label">02 / PHOTOGRAPHY</span>
+                    <span class="helper-hint" data-i18n="photo_hint">Click any image to view full screen</span>
+                </div>
+
+                <div class="series-filters" role="group" aria-label="Filter photography series">
+                    <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filter_all">All</button>
+                    <button type="button" class="filter-pill" data-filter="infrared" data-i18n="filter_infrared">Infrared Intrusion</button>
+                    <button type="button" class="filter-pill" data-filter="zooming" data-i18n="filter_zooming">Zooming</button>
+                    <button type="button" class="filter-pill" data-filter="light" data-i18n="filter_light">Symphony of Light &amp; Shadow</button>
+                </div>
+
+                <!-- Series 1: Infrared Intrusion -->
+                <div class="series-block" data-series="infrared">
+                    <div class="series-meta-row">
+                        <div>
+                            <h2 class="series-title" data-i18n="s1_title">Infrared Intrusion</h2>
+                            <p class="series-note" data-i18n="s1_note">Thermal and near-infrared strata inserted into ordinary landscapes—probing what sits beyond human vision.</p>
+                        </div>
+                        <span class="series-year">2025</span>
+                    </div>
+
+                    <div class="editorial-grid">
+                        <div class="col-portrait">
+                            <button type="button" class="photo-frame" data-series-key="infrared" data-src="./static/images/gallery/infrared-01.jpg" data-alt="Infrared Intrusion — I">
+                                <img src="./static/images/gallery/infrared-01.jpg" alt="Infrared Intrusion — I">
+                            </button>
+                        </div>
+                        <div class="col-landscapes">
+                            <button type="button" class="photo-frame" data-series-key="infrared" data-src="./static/images/gallery/infrared-02.jpg" data-alt="Infrared Intrusion — II">
+                                <img src="./static/images/gallery/infrared-02.jpg" alt="Infrared Intrusion — II" loading="lazy">
+                            </button>
+                            <button type="button" class="photo-frame" data-series-key="infrared" data-src="./static/images/gallery/infrared-03.jpg" data-alt="Infrared Intrusion — III">
+                                <img src="./static/images/gallery/infrared-03.jpg" alt="Infrared Intrusion — III" loading="lazy">
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <button id="language-toggle" class="btn btn-outline-primary mb-3" onclick="toggleLanguage()">
-                    <i class="fas fa-language"></i> 切换语言 / Switch Language
-                </button>
-                <!-- aplayer inner -->
-                <div id="aplayer-inner" class="aplayer"></div>
-                <!-- end aplayer inner -->
-                <ul class="social mt-1">
-                    <li><a href="https://space.bilibili.com/372681139" target="_blank"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a></li>
-                    <li><a href="https://github.com/MaverickTang"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="https://www.instagram.com/tangremus/"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
-                    <!-- <li><a href="#"><i class="fab fa-telegram" aria-hidden="true"></i></a></li>
-                    <li><a href="#"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
-                    <li><a href="https://www.zhihu.com/people/kaygb/"><i class="fab fa-zhihu"
-                                aria-hidden="true"></i></a></li> -->
-                </ul>
 
-                <!-- <footer>
-                    <p>Copyright 2018 - Now <a href="https://www.170601.xyz/" target="_blank">七六零一</a>
-                        <a href="http://beian.miit.gov.cn/" target="_blank">豫ICP备00000000号-1</a>
-                        <br>
-                        <a href="https://github.com/kaygb/KZHomePage" target="_blank" rel="">KZHomePage</a>
-                        Mod by
-                        <a href="https://github.com/kaygb" target="_blank" rel="">kaygb</a>
-                        <br>
-                        <a href="https://console.upyun.com/register/?invite=r1FdZxBoH" target="_blank"
-                            rel="nofollow"><img src="https://bu.dusays.com/2021/12/15/9991d2344d2ca.png"
-                                style="width:50px;"></a>
-                    </p>
-                </footer> -->
+                <!-- Series 2: Zooming (alternating layout) -->
+                <div class="series-block" data-series="zooming">
+                    <div class="series-meta-row">
+                        <div>
+                            <h2 class="series-title" data-i18n="s2_title">Zooming</h2>
+                            <p class="series-note" data-i18n="s2_note">Frames nested inside frames—isolating scale, texture, and the act of looking itself.</p>
+                        </div>
+                        <span class="series-year">2025</span>
+                    </div>
+
+                    <div class="editorial-grid editorial-grid-reverse">
+                        <div class="col-landscapes">
+                            <button type="button" class="photo-frame" data-series-key="zooming" data-src="./static/images/gallery/zooming-02.jpg" data-alt="Zooming — I">
+                                <img src="./static/images/gallery/zooming-02.jpg" alt="Zooming — I" loading="lazy">
+                            </button>
+                            <button type="button" class="photo-frame" data-series-key="zooming" data-src="./static/images/gallery/zooming-03.jpg" data-alt="Zooming — II">
+                                <img src="./static/images/gallery/zooming-03.jpg" alt="Zooming — II" loading="lazy">
+                            </button>
+                        </div>
+                        <div class="col-portrait">
+                            <button type="button" class="photo-frame" data-series-key="zooming" data-src="./static/images/gallery/zooming-01.jpg" data-alt="Zooming — III">
+                                <img src="./static/images/gallery/zooming-01.jpg" alt="Zooming — III" loading="lazy">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Series 3: Symphony of Light & Shadow -->
+                <div class="series-block" data-series="light">
+                    <div class="series-meta-row">
+                        <div>
+                            <div class="series-title-group">
+                                <h2 class="series-title" data-i18n="s3_title">Symphony of Light &amp; Shadow</h2>
+                                <span class="recognition-badge" data-i18n="s3_badge">First Prize, Milan Design Week China National Finals</span>
+                            </div>
+                            <p class="series-note" data-i18n="s3_note">Architecture reduced to geometry, hard sunlight, and solitary human motion.</p>
+                        </div>
+                        <span class="series-year">2024</span>
+                    </div>
+
+                    <div class="editorial-grid">
+                        <div class="col-portrait">
+                            <button type="button" class="photo-frame" data-series-key="light" data-src="./static/images/gallery/light-01.jpg" data-alt="Symphony of Light & Shadow — I">
+                                <img src="./static/images/gallery/light-01.jpg" alt="Symphony of Light & Shadow — I" loading="lazy">
+                            </button>
+                        </div>
+                        <div class="col-landscapes">
+                            <button type="button" class="photo-frame" data-series-key="light" data-src="./static/images/gallery/light-02.jpg" data-alt="Symphony of Light & Shadow — II">
+                                <img src="./static/images/gallery/light-02.jpg" alt="Symphony of Light & Shadow — II" loading="lazy">
+                            </button>
+                            <button type="button" class="photo-frame" data-series-key="light" data-src="./static/images/gallery/light-03.jpg" data-alt="Symphony of Light & Shadow — III">
+                                <img src="./static/images/gallery/light-03.jpg" alt="Symphony of Light & Shadow — III" loading="lazy">
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="footer-name" data-i18n="footer_name">Remus (Haotian) Tang</span>
+                <span class="sep" aria-hidden="true">·</span>
+                <a href="mailto:thtmaverick@gmail.com" class="footer-email">thtmaverick@gmail.com</a>
+                <button type="button" id="copy-email" class="copy-btn" data-i18n="copy_btn">Copy</button>
+            </div>
+            <ul class="footer-links">
+                <li><a href="https://www.mavericreate.top/Blogs" target="_blank" rel="noopener" data-i18n="nav_blog">Blog</a></li>
+                <li><a href="https://scholar.google.com/citations?hl=en&user=T8sjvC8AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+                <li><a href="https://github.com/MaverickTang" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://www.instagram.com/tangremus/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://orcid.org/0009-0000-2357-630X" target="_blank" rel="noopener">ORCID</a></li>
+            </ul>
         </div>
+    </footer>
 
+    <!-- Fullscreen Dark Lightbox -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photography viewer">
+        <div class="lightbox-topbar">
+            <div class="lightbox-meta">
+                <span id="lightbox-series" class="lightbox-series"></span>
+                <span id="lightbox-counter" class="lightbox-counter"></span>
+            </div>
+            <button type="button" id="lightbox-close" class="lightbox-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="lightbox-stage">
+            <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous image">←</button>
+            <img id="lightbox-img" src="" alt="">
+            <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next image">→</button>
+        </div>
     </div>
-
-    <!-- aplayer -->
-    <div id="aplayer-fixed" class="aplayer"></div>
-    <script src="https://cdn.staticfile.org/jquery/3.2.1/jquery.min.js"></script>
-    <script src="./static/APlayer-1.10.1/dist/APlayer.min.js"></script>
-    <script src="./static/Meting.min.js"></script>
-    <!-- end_aplayer -->
-    <script src="https://cdn.staticfile.org/popper.js/1.15.0/umd/popper.min.js"></script>
-    <script defer src="https://cdn.staticfile.org/twitter-bootstrap/4.4.1/js/bootstrap.min.js"></script>
-    <script src="./static/layer-v3.5.1/layer/layer.js"></script>
-
-    <script src="./static/main.js"></script>
-
-    <!-- 语言切换功能 -->
-    <script>
-        // 语言内容配置
-        const languageContent = {
-            chinese: {
-                'intro-1': '大家好，这里是唐浩天的个人介绍网站！',
-                'intro-2': '我来自四川成都，目前是电子科技大学格拉斯哥学院微电子专业的大四学生，目前正在跟随Ludivico Minati教授做类脑芯片方面的研究，下面的博客网站会更新一些关于编程，集成电路设计（尤其是版图设计）相关的随笔',
-                'intro-3': '我的爱好是摄影，足球，摇滚乐（尤其是midwest emo）。现在担任电子科技大学拾光摄影社社长，时不时会在学校里开讲座（或者出去拍照！）可以前往下面的页面查看我的照片展览',
-                'intro-4': '旅行是人生的缩影'
-            },
-            english: {
-                'intro-1': 'Hello everyone, this is Tang Haotian\'s personal introduction website!',
-                'intro-2': 'I am from Chengdu, Sichuan. Currently, I am a senior student majoring in Microelectronics at the University of Electronic Science and Technology of China - Glasgow College. I am currently conducting research on neuromorphic chips under the guidance of Professor Ludivico Minati. The blog website below will update some essays related to programming and integrated circuit design (especially layout design).',
-                'intro-3': 'My hobbies are photography, football, and rock music (especially midwest emo). I am currently serving as the president of the Shiguang Photography Society at the University of Electronic Science and Technology of China. I occasionally give lectures at school (or go out to take photos!). You can visit the page below to view my photo exhibition.',
-                'intro-4': 'Travel is the epitome of life'
-            }
-        };
-
-        let currentLanguage = 'chinese';
-
-        function toggleLanguage() {
-            const newLanguage = currentLanguage === 'chinese' ? 'english' : 'chinese';
-            const content = languageContent[newLanguage];
-            
-            // 更新所有介绍段落的内容
-            Object.keys(content).forEach(id => {
-                const element = document.getElementById(id);
-                if (element) {
-                    element.textContent = content[id];
-                }
-            });
-            
-            // 更新按钮文本
-            const button = document.getElementById('language-toggle');
-            if (newLanguage === 'english') {
-                button.innerHTML = '<i class="fas fa-language"></i> 切换为中文 / Switch to Chinese';
-            } else {
-                button.innerHTML = '<i class="fas fa-language"></i> 切换语言 / Switch Language';
-            }
-            
-            currentLanguage = newLanguage;
-        }
-    </script>
+</body>
 
 </html>
